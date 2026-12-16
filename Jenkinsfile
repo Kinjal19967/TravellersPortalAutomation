@@ -15,12 +15,6 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                git url: 'https://github.com/Kinjal19967/travelers.git', branch: 'main'
-            }
-        }
-
         stage('Run Tests') {
             steps {
                 bat "mvn clean test -Dcucumber.filter.tags=\"${params.TAG}\""
